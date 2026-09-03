@@ -17,7 +17,7 @@ def get_journal_response(message: str, elevated_context: bool = False) -> str:
         system += "\n\nNote: this message was flagged as showing elevated distress. Be gentle."
 
     completion = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": message},
