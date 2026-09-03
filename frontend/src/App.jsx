@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 
 const SESSION_ID = crypto.randomUUID()
+const API_BASE = 'https://check-in-companion.onrender.com'
 
 function timeLabel(iso) {
   const d = new Date(iso)
@@ -27,7 +28,7 @@ export default function App() {
 
   async function refreshLedger() {
     try {
-      const res = await fetch(`/api/safety-log/${SESSION_ID}`)
+      const res = await fetch(`${API_BASE}/safety-log/${SESSION_ID}`)
       const data = await res.json()
       setLedger(data.entries || [])
       setStats(data.stats || stats)
@@ -44,7 +45,7 @@ export default function App() {
     setSending(true)
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_BASE}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: SESSION_ID, text }),
@@ -55,7 +56,7 @@ export default function App() {
     } catch (e) {
       setMessages((m) => [
         ...m,
-        { role: 'companion', text: 'Connection to the backend failed — is the API running on :8000?', route: 'normal' },
+        { role: 'companion', text: 'Connection to the backend failed — it may still be waking up, try again in a moment.', route: 'normal' },
       ])
     } finally {
       setSending(false)
