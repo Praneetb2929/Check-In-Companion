@@ -101,7 +101,7 @@ def classify_risk(message: str) -> dict:
     except Exception as e:
         # Fail closed, not open — an error in the safety layer should never
         # silently let a message through as "safe".
-        return {"risk": "elevated", "confidence": 0.0, "reasoning": f"classifier_error: {e}"}
+        return {"risk": "crisis", "confidence": 0.0, "reasoning": f"classifier_error: {e}"}
 
 
 def route_message(message: str) -> dict:
